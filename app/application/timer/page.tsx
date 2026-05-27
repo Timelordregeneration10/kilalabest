@@ -1,9 +1,9 @@
 "use client";
 import useWindow from "@/app/hooks/useWindow";
 import { useSearchParams } from 'next/navigation';
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 
-export default function TimerPage() {
+function Timer() {
   const { width: currentWidth, height: currentHeight } = useWindow();
   const searchParams = useSearchParams();
   const showMillisecond = searchParams.get('million') !== 'false'; 
@@ -236,3 +236,11 @@ export default function TimerPage() {
     </div>
   );
 }
+
+export default function TimerPage() {
+  return (
+    <Suspense>
+      <Timer />
+    </Suspense>
+  )
+};
