@@ -1,13 +1,16 @@
 "use client";
 import useWindow from "@/app/hooks/useWindow";
+import { useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 export default function TimerPage() {
   const { width: currentWidth, height: currentHeight } = useWindow();
+  const searchParams = useSearchParams();
+  const showMillisecond = searchParams.get('million') !== 'false'; 
 
   /** basic_logic_start */
   const YEAR_2000 = useMemo(() => new Date("2000-01-01"), []);
-  const [displayTime, setDisplayTime] = useState("00:00.000");
+  const [displayTime, setDisplayTime] = useState(showMillisecond ? "00:00.000" : "00:00");
   const [startTime, setStartTime] = useState(0);
   const [passedTimeWhenStop, setPassedTimeWhenStop] = useState(0);
   const [running, setRunning] = useState(false);
@@ -15,12 +18,16 @@ export default function TimerPage() {
     number | null
   >(null);
 
+
   const renderloop = useCallback(() => {
     if (running) {
       const passTime = new Date().getTime() - startTime;
-      const newDisplayTime = new Date(YEAR_2000.getTime() + passTime)
+      let newDisplayTime = new Date(YEAR_2000.getTime() + passTime)
         .toISOString()
         .slice(11, -1);
+      if (!showMillisecond) {
+        newDisplayTime = newDisplayTime.slice(0, -4);
+      }
       if (newDisplayTime.slice(0, 2) === "00") {
         setDisplayTime(newDisplayTime.slice(3));
       } else {
@@ -28,7 +35,7 @@ export default function TimerPage() {
       }
     }
     setCurrentAnimationFrameId(requestAnimationFrame(renderloop));
-  }, [running, startTime, YEAR_2000]);
+  }, [running, startTime, YEAR_2000, showMillisecond]);
 
   const handleStartStop = useCallback(() => {
     // 初始情况，开始计时
@@ -53,8 +60,8 @@ export default function TimerPage() {
     setRunning(false);
     setStartTime(0);
     setPassedTimeWhenStop(0);
-    setDisplayTime("00:00.000");
-  }, []);
+    setDisplayTime(showMillisecond ? "00:00.000" : "00:00");
+  }, [showMillisecond]);
 
   useEffect(() => {
     if (running) {
