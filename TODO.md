@@ -19,7 +19,8 @@
     * <a href="https://gsap.com/showcase/">gsap showcase</a>
   * 网站获取：问ds要awwwards这样的设计/得到灵感的网站推荐
 
-# 待实现复刻/特效 📌
+# 待实现复刻/特效/设计 📌
+- https://github.com/Timelordregeneration10/Nicholas/blob/main/mix-blend-mode/test.html
 - 其他wallpaper engine雷姆复刻
 - 闪电的真实姿态（留光连点）<a href="https://www.bilibili.com/video/BV15SC2YMEMW">效果</a>
   - 可能需要three
