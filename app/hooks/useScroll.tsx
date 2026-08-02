@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 
 function useScroll() {
   const [scrollTop, setScrollTop] = useState(0);
+  const [scrollDirection, setScrollDirection] = useState<"up" | "down">("down");
 
   const controlScrollTop = (FNscrollTop: number) => {
     setScrollTop(FNscrollTop);
@@ -33,6 +34,9 @@ function useScroll() {
       let lastKnownScrollPosition = 0;
       let ticking = false;
       const scrollHandler = () => {
+        setScrollDirection(
+          (document.documentElement.scrollTop || document.body.scrollTop) > lastKnownScrollPosition ? "down" : "up"
+        );
         lastKnownScrollPosition =
           document.documentElement.scrollTop || document.body.scrollTop;
         if (!ticking) {
@@ -51,7 +55,7 @@ function useScroll() {
     }
   }, []);
 
-  return { scrollTop, controlScrollTop };
+  return { scrollTop, controlScrollTop, scrollDirection };
 }
 
 export default useScroll;

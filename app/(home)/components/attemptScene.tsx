@@ -14,7 +14,8 @@ const attempts = [
   { name: "小黑盒点击特效", url: "https://timelord.cn/heyboxLike/" },
   { name: "bilibilitop", url: "https://timelord.cn/bilibilitop" },
   { name: "Font系列", url: "https://timelord.cn/fontSeries" },
-  { name: "My Happy Engagement", url: "https://timelord.cn/myHappyEngagement" },
+  // { name: "My Happy Engagement", url: "https://timelord.cn/myHappyEngagement" },
+  { name: "2.5条悟的分离", url: "/attempt/5t5" },
 ];
 
 export default function AttemptScene() {
