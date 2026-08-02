@@ -14,3 +14,9 @@
         + 收藏夹网站ai抠图
 + 合成
     + 使用百分比定位背景和5t5的位置关系
+
+
+## 后记
+位置不变，但却想要在滚动过程中发生缓动，本来是不可能的，所以我使用了背景跟着下半身相同timingfunction地移动，上半身不同timingfunction地移动
+
+但是其实也可以img和包裹其的div各自不同timingfunction地translateY，就可以制造预期的效果
