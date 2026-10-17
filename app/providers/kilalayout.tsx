@@ -75,29 +75,30 @@ export const naviItems = [
 ];
 
 const hideLeaveWeb = (path: string) => {
-  if (path.startsWith("/camouflage") || path.startsWith("/RMT/RemShelter") || path.startsWith("/application/timer"))
+  if (path.includes("test") || path.startsWith("/camouflage") || path.startsWith("/RMT/RemShelter") || path.startsWith("/application/timer"))
     return true;
   return false;
 };
 
 const hideHana = (path: string) => {
-  if (path.startsWith("/RMT/RemArea") || path === "/") return true;
+  if (path.includes("test") || path.startsWith("/RMT/RemArea") || path === "/") return true;
   return false;
 };
 
 const hideHeart = (path: string) => {
-  if (path.startsWith("/RMT/RemArea") || path.startsWith("/application/timer")) return true;
+  if (path.includes("test") || path.startsWith("/RMT/RemArea") || path.startsWith("/application/timer")) return true;
   return false;
 };
 
 const hideFont = (path: string) => {
-  if (path.startsWith("/application/timer")) return true;
+  if (path.includes("test") || path.startsWith("/application/timer")) return true;
   return false;
 };
 
 export function KilaLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const path = usePathname();
+  const isTest = path.includes("test");
 
   const { onOpenChange: onWarningOpenChange } = useDisclosure();
 
@@ -260,10 +261,10 @@ export function KilaLayout({ children }: { children: React.ReactNode }) {
       <div className=" min-h-screen w-full">{children}</div>
 
       {/* footer放在components里是因为footer都是静态的，剥离出来可以服务端渲染 */}
-      <Foot></Foot>
+      {!isTest && <Foot></Foot>}
 
       {/* navi */}
-      <div className="fixed top-0 left-0 w-screen text-white select-none z-[20] flex flex-col">
+      {!isTest && <div className="fixed top-0 left-0 w-screen text-white select-none z-[20] flex flex-col">
         <div
           className="w-screen lg:h-[10vh] h-[12vh] sm:h-[16vh] flex lg:flex-row flex-col border-b-2 border-white overflow-hidden transition-[height_opacity] duration-500  [box-shadow:_0_0_2px_violet]"
           style={{
@@ -336,10 +337,10 @@ export function KilaLayout({ children }: { children: React.ReactNode }) {
             })}
           </div>
         )}
-      </div>
+      </div>}
 
       {/* modal for 光敏癫痫 */}
-      {!cookie.get("lightWarning") && (
+      {!isTest && !cookie.get("lightWarning") && (
         <Modal
           isOpen={true}
           defaultOpen={true}
