@@ -150,6 +150,8 @@
             - 转场去见到application的背景：水、湖中女神背景
           - RMT除了视差滚动还需要的
             - 3D视差滚动
+              - *骨骼动画，参考shopify，滚动时雷姆也一起动*
+              - 参考kpr给蕾蕾的一些部位加特效
             - RMT部分可以解释什么是RMT
               - 可以参考 https://kprverse.com/about 的效果
               - https://terminal-industries.com/ 这个首字母的特效也不错
