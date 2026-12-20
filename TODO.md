@@ -398,8 +398,8 @@
   + =>系列可以在timelord/kilalabest放个index.html/page.tsx
 + intro里att加上链接
   + =>系列可以在timelord/kilalabest放个index.html/page.tsx
-+ game右侧游戏点了没反应=>timelord.cn?to=game
-+ drawing右侧链接点了没反应=>timelord.cn?to=maze,drawing
++ game右侧游戏点了没反应=>timelord.cn/Nicholas?to=game
++ drawing右侧链接点了没反应=>timelord.cn/Nicholas?to=maze,drawing
 + 链接对应的页面调成可用）测试数据
 + =>细节待优化如提示是测试环境，如请求失败，如提示账号密码，自己过一遍
 

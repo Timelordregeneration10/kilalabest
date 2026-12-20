@@ -288,7 +288,7 @@ export default function GameScene() {
               }}
               key={name}
             >
-              <a href="https://timelord.cn?to=game" target="_blank">
+              <a href="https://timelord.cn/Nicholas?to=game" target="_blank">
                 & {name} &
               </a>
             </motion.p>

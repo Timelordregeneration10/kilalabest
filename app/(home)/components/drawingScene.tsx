@@ -8,8 +8,8 @@ import { loadingContext } from "@/app/providers/loadingVanishLayout";
 import useScroll from "@/app/hooks/useScroll";
 
 const drawings = [
-  { name: "JC迷宫", url: "https://timelord.cn?to=maze" },
-  { name: "绘画与生活", url: "https://timelord.cn?to=drawing" },
+  { name: "JC迷宫", url: "https://timelord.cn/Nicholas?to=maze" },
+  { name: "绘画与生活", url: "https://timelord.cn/Nicholas?to=drawing" },
   { name: "涂鸦系列", url: "/drawing/graffiti" },
 ];
 
